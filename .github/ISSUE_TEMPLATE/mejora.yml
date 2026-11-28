@@ -1,0 +1,28 @@
+name: "Proponer una mejora"
+description: "Necesidad o cambio de comportamiento"
+title: "[Mejora] "
+body:
+  - type: markdown
+    attributes:
+      value: "No adjuntes datos reales del negocio, claves, bases, modelos o respaldos."
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: "Necesidad del negocio"
+      description: "Explica el problema sin datos privados."
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: "Propuesta"
+      description: "Describe el resultado que sería útil."
+    validations:
+      required: true
+  - type: textarea
+    id: aceptacion
+    attributes:
+      label: "Criterios de aceptación"
+      description: "Indica cómo se verificará la mejora."
+    validations:
+      required: true
