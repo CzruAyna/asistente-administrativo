@@ -1,0 +1,32 @@
+# Datos del negocio: NUNCA al repositorio.
+datos/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.respaldo
+*.gguf
+modelos/
+*.semilla
+semillas/*.semilla
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Entorno y compilación.
+build/
+.gradle/
+.kotlin/
+.idea/
+.herramientas/
+*.iml
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
