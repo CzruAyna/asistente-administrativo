@@ -1,0 +1,28 @@
+name: "Proponer un módulo vivo"
+description: "Herramienta de cálculo, registro o reporte"
+title: "[Módulo] "
+body:
+  - type: markdown
+    attributes:
+      value: "No adjuntes datos reales del negocio, claves, bases, modelos o respaldos."
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Objetivo y rubro"
+      description: "Explica la necesidad y el rubro."
+    validations:
+      required: true
+  - type: textarea
+    id: contrato
+    attributes:
+      label: "Entradas, salidas y permisos"
+      description: "Define datos ficticios, salidas y permisos mínimos."
+    validations:
+      required: true
+  - type: textarea
+    id: pruebas
+    attributes:
+      label: "Pruebas y reversión"
+      description: "Indica casos de referencia y cómo deshacer el cambio."
+    validations:
+      required: true

@@ -1,0 +1,28 @@
+name: "Informar un error"
+description: "Comportamiento incorrecto o regresión"
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: "No adjuntes datos reales del negocio, claves, bases, modelos o respaldos."
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: "Pasos para reproducir"
+      description: "Explica los pasos con datos ficticios."
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "Resultado esperado"
+      description: "Describe lo que debería ocurrir."
+    validations:
+      required: true
+  - type: textarea
+    id: observado
+    attributes:
+      label: "Resultado observado"
+      description: "Describe el fallo sin información privada."
+    validations:
+      required: true

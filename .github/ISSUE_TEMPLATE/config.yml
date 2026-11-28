@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Plan y alcance
+    url: https://github.com/CzruAyna/asistente-administrativo/blob/desarrollo/docs/plan.md
+    about: Consulta las fases previstas antes de proponer nuevas tareas.

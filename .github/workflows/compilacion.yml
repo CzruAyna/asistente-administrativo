@@ -1,0 +1,82 @@
+name: Compilación y pruebas
+
+on:
+  pull_request:
+    branches: [main, desarrollo]
+  push:
+    branches: [main, desarrollo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilacion-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilacion-y-pruebas:
+    name: compilacion-y-pruebas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+      - name: Preparar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: Instalar plataforma y herramientas de Android
+        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+      - name: Preparar Gradle y validar wrapper
+        uses: gradle/actions/setup-gradle@v4
+      - name: Compilar y ejecutar pruebas
+        run: ./gradlew build --no-daemon --console=plain
+      - name: Conservar resultados de pruebas y análisis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-compilacion
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  calidad-codigo:
+    name: calidad-codigo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+      - name: Preparar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: Instalar plataforma y herramientas de Android
+        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+      - name: Preparar Gradle y validar wrapper
+        uses: gradle/actions/setup-gradle@v4
+      - name: Verificar estilo y análisis estático
+        run: ./gradlew calidad --no-daemon --console=plain
+      - name: Conservar informes de calidad
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-calidad
+          path: '**/build/reports/'
+          if-no-files-found: ignore
+          retention-days: 7
