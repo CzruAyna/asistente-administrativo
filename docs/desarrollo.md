@@ -31,7 +31,7 @@ ni proporcionar datos del negocio para esta entrega.
 | `:nucleo:jvmTest` | Ejecuta en JVM las pruebas comunes del núcleo |
 | `:app-android:assembleDebug` | Genera un APK base sin pantalla de inicio |
 | `:servidor:run` | Muestra el estado inicial; no inicia un servidor de red |
-| `calidad` | Ejecuta ktlint y detekt de todas las fuentes del proyecto |
+| `calidad` | ktlint en fuentes y scripts Gradle; detekt en todas las fuentes Kotlin |
 | `ktlintFormat` | Aplica el formato Kotlin configurado |
 
 Los reportes están en `build/reports/` de la raíz y de cada módulo. Las pruebas
