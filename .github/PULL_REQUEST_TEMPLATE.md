@@ -1,12 +1,10 @@
 ## Objetivo
 
-PR del plan: PR-000. Rama de destino: `desarrollo` (o `main` al cerrar un hito).
-
-Describe el problema y el comportamiento resultante.
+Describe el problema y el comportamiento resultante en español.
 
 ## Cambios
 
-- 
+- Describe los cambios que necesita conocer quien revisa el PR.
 
 ## Validación
 
@@ -14,9 +12,12 @@ Indica comandos ejecutados y resultados. Si falta una comprobación, explica el 
 
 ## Lista de comprobación
 
-- [ ] Alcance y dependencias del PR respetados.
-- [ ] Código, nombres propios del proyecto y documentación en español.
-- [ ] Pruebas adecuadas al cambio y CI sin errores.
-- [ ] `./gradlew calidad` sin errores de ktlint ni detekt.
+- [ ] Alcance autorizado respetado.
+- [ ] Título y descripción claros, sin códigos internos de la hoja de ruta.
+- [ ] Compatible con main y sin conflictos ni problemas bloqueantes.
+- [ ] Compilación, pruebas y controles de calidad requeridos satisfactorios.
 - [ ] Sin datos del negocio, modelos, semillas, respaldos ni claves.
-- [ ] Documentación y riesgos actualizados cuando corresponde.
+- [ ] Documentación actualizada cuando corresponde.
+
+Integra en cuanto se cumplan las condiciones y retira la rama temporal si todo su
+contenido quedó incorporado.

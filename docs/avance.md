@@ -32,10 +32,15 @@ Los resultados remotos vigentes se consultan allí y en los controles de cada PR
 
 Repositorio público autorizado: https://github.com/CzruAyna/asistente-administrativo
 
-`main` conserva la fundación de PR-001. El contenido en desarrollo se consulta en
-[la rama desarrollo](https://github.com/CzruAyna/asistente-administrativo/tree/desarrollo).
-PR-002 a PR-007 se integran mediante solicitudes de cambio independientes.
-El número de GitHub empieza en #1 para PR-002, ya que PR-001 es el commit inicial.
+`main` contiene la entrega inicial completa y es la rama predeterminada.
+El [PR de integración](https://github.com/CzruAyna/asistente-administrativo/pull/7)
+conservó el historial de los cambios iniciales.
+
+El flujo vigente está en [CONTRIBUIR.md](../CONTRIBUIR.md) y
+[AGENTS.md](../AGENTS.md): cambios directamente hacia `main`, una sola rama temporal
+cuando sea necesaria y fusión al pasar las comprobaciones. Los títulos y cuerpos
+de PR no incluyen códigos del plan. Las ramas temporales se retiran después de
+integrar todo su contenido; `desarrollo` ya no es un paso obligatorio.
 
 La política de protección de `main` y `desarrollo` exige PR y los controles
 `compilacion-y-pruebas` y `calidad-codigo`, también para el propietario, y prohíbe
