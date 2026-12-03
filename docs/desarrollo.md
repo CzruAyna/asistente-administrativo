@@ -41,8 +41,11 @@ significa que la app ya sea utilizable.
 
 ## GitHub Actions y protección
 
-El flujo verifica PR hacia `desarrollo` y `main`, además de sus actualizaciones.
-Los controles requeridos serán `compilacion-y-pruebas` y `calidad-codigo`.
+Los cambios nuevos se proponen directamente hacia `main`. El flujo también conserva
+compatibilidad con la rama `desarrollo` existente, sin exigir pasar por ella.
+Los controles requeridos son `compilacion-y-pruebas` y `calidad-codigo`.
+Se fusiona en cuanto el cambio autorizado sea compatible y pasen ambos controles;
+la rama temporal se retira tras integrar todo su contenido.
 Las protecciones se deben comprobar en GitHub: exigir PR, ambos controles,
 actualización de rama y prohibir force push y eliminación. No se añaden permisos
 de escritura al flujo. No se usa `pull_request_target` para ejecutar código del PR.
